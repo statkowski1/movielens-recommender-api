@@ -1,0 +1,29 @@
+[project]
+name = "movielens-recommender-api"
+version = "0.1.0"
+description = "MovieLens recommender API with ALS collaborative filtering"
+readme = "README.md"
+authors = [
+    { name = "statkowski1", email = "statkowski1@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.0",
+    "implicit>=0.7.3",
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "pydantic-settings>=2.16.3",
+    "scipy>=1.18.1",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
