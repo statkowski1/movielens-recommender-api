@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from app.db import get_db
 from sqlalchemy import text
 from enum import StrEnum
@@ -28,7 +28,7 @@ class GenreNameChoice(StrEnum):
     NO_GENRES_LISTED = '(no genres listed)'
 
 @router.get('/movies')
-async def get_movies(genre_name: GenreNameChoice, movie_year: int = 2000, limit: int = 10, db = Depends(get_db)):
+async def get_movies(genre_name: GenreNameChoice, movie_year: int, limit: int = Query(10, ge=1, le=100), db = Depends(get_db)):
     sql_query = text("""
         SELECT
             *

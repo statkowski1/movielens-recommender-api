@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Query
 from app.ml import load_model
 from app.db import get_db
 from sqlalchemy import text
@@ -6,11 +6,14 @@ from sqlalchemy import text
 router = APIRouter()
 
 @router.get('/users/{user_id}/recommendations')
-async def get_user_recommendations(user_id: int, k: int = 10, db = Depends(get_db)):
+async def get_user_recommendations(user_id: int, k: int = Query(10, ge=1, le=100), db = Depends(get_db)):
     model, mappings, train_matrix_csr = load_model()
 
     user_id_to_idx = mappings['user_id_to_idx']
     idx_to_movie_id = mappings['idx_to_movie_id']
+
+    if user_id not in user_id_to_idx:
+        raise HTTPException(404, 'User not found')
 
     user_idx = user_id_to_idx[user_id]
 
@@ -31,7 +34,6 @@ async def get_user_recommendations(user_id: int, k: int = 10, db = Depends(get_d
             for movie in movies_info_dict
         }
     
-
     return {
         'user_id': user_id,
         'recommendations': [
