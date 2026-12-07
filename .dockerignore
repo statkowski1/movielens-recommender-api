@@ -1,0 +1,12 @@
+.venv/
+data/
+notebooks/
+scripts/
+sql/
+.git/
+__pycache__/
+.env
+.pytest_cache/
+.gitignore
+README.md
+.env.example
